@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 모바일 풀스크린(주소창 등) 잘림 방지: dvh/dvw를 기본 적용 */
+html,
+body,
+#root {
+  height: 100dvh;
+  width: 100dvw;
+}
+
+body {
+  margin: 0;
+  @apply bg-zinc-950 text-zinc-50 antialiased;
+}
+
+@layer components {
+  .kiosk-page {
+    @apply flex h-dvh w-dvw flex-col bg-zinc-950 text-zinc-50;
+  }
+
+  .kiosk-header {
+    @apply flex items-center justify-between border-b border-zinc-900/80 bg-zinc-950/80 px-5 py-4 backdrop-blur sm:px-6 sm:py-5;
+  }
+
+  .kiosk-heading {
+    @apply text-lg font-semibold text-white sm:text-xl;
+  }
+
+  .kiosk-subheading {
+    @apply mt-1 text-xs text-zinc-400 sm:text-sm;
+  }
+
+  .kiosk-main {
+    @apply flex-1 overflow-y-auto p-5 sm:p-6;
+  }
+
+  .kiosk-panel {
+    @apply rounded-3xl border border-zinc-800 bg-zinc-900/80 shadow-[0_20px_60px_rgba(0,0,0,0.28)] backdrop-blur;
+  }
+
+  .kiosk-panel-soft {
+    @apply rounded-2xl border border-zinc-900 bg-black/30;
+  }
+
+  .kiosk-footer {
+    @apply border-t border-zinc-900/80 bg-zinc-950/80 p-4 backdrop-blur;
+  }
+
+  .kiosk-link {
+    @apply text-sm text-zinc-300 transition hover:text-white;
+  }
+
+  .kiosk-primary-button {
+    @apply rounded-2xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-violet-600;
+  }
+
+  .kiosk-secondary-button {
+    @apply rounded-2xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm text-zinc-200 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .kiosk-input {
+    @apply w-full rounded-xl border border-zinc-800 bg-zinc-950/40 px-3 py-2 text-sm text-white outline-none transition focus:ring-2 focus:ring-violet-500;
+  }
+
+  .kiosk-error {
+    @apply rounded-2xl border border-rose-900/60 bg-rose-950/40 px-4 py-3 text-sm text-rose-200;
+  }
+}
